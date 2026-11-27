@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[YOUR NAME] — Web, Blockchain &amp; Voice Engineer</title>
+    <meta
+      name="description"
+      content="Independent engineer building web products, on-chain systems and AI voice agents — from first sketch to production."
+    />
+    <meta name="author" content="[YOUR NAME]" />
+    <meta name="theme-color" content="#F4F3EF" />
+
+    <!-- Theme is resolved before first paint so there is never a flash. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var valid = stored === 'light' || stored === 'dark'
+          var theme = valid
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#0D0D0F' : '#F4F3EF')
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="[YOUR NAME]" />
+    <meta property="og:title" content="[YOUR NAME] — Web, Blockchain &amp; Voice Engineer" />
+    <meta
+      property="og:description"
+      content="Independent engineer building web products, on-chain systems and AI voice agents — from first sketch to production."
+    />
+    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:image" content="https://your-domain.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Warm paper-toned card reading: Software that ships, settles, and speaks."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[YOUR NAME] — Web, Blockchain &amp; Voice Engineer" />
+    <meta
+      name="twitter:description"
+      content="Independent engineer building web products, on-chain systems and AI voice agents — from first sketch to production."
+    />
+    <meta name="twitter:image" content="https://your-domain.com/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Warm paper-toned card reading: Software that ships, settles, and speaks."
+    />
+    <link rel="canonical" href="https://your-domain.com/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
