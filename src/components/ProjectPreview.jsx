@@ -1,58 +1,77 @@
-import { Check, Lock, Phone } from 'lucide-react'
+import { Lock, Phone } from 'lucide-react'
 
 /* ---------------------------------------------------------------------------
-   Generated monochrome previews. These are decorative (the card carries the
-   accessible name) and are replaced by a real screenshot when a project has
-   an `image` field.
+   Simple, readable product previews. No windows, no chrome, no micro-text.
+   They are decorative (the card carries the accessible name) and are replaced
+   by a real screenshot when a project has an `image` field.
    --------------------------------------------------------------------------- */
 
-const waveHeights = [38, 62, 30, 78, 48, 88, 36, 70, 52, 82, 44, 74, 58, 94, 40, 66, 50, 84, 34, 72, 56, 80, 46, 64, 76, 42, 90, 54, 68, 48]
+const bars = [34, 62, 42, 78, 50, 88, 38, 70, 55, 82, 46, 72, 60, 92, 40, 66, 52, 86, 44, 74, 58, 80, 48, 68, 76, 42, 90, 56]
+
+function Waveform() {
+  return (
+    <div className="flex h-8 items-center gap-[3px]" aria-hidden="true">
+      {bars.map((height, index) => (
+        <span
+          key={index}
+          className="w-[3px] rounded-full bg-line-strong"
+          style={{ height: `${height}%` }}
+        />
+      ))}
+    </div>
+  )
+}
 
 function DashboardPreview() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-start justify-between gap-3">
+    <div className="flex h-full flex-col justify-between gap-3">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">Total assets</p>
-          <p className="mt-1 font-display text-[clamp(1.15rem,2.2vw,1.7rem)] leading-none text-ink">
-            $4,820,441
+          <p className="text-[12px] text-muted">Portfolio value</p>
+          <p className="mt-1 font-display text-[2rem] leading-none tabular-nums text-ink">
+            $4.82m
           </p>
         </div>
-        <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted">
-          3 chains
-        </span>
+        <p className="whitespace-nowrap font-mono text-[12px] tabular-nums text-muted">
+          +2.4% this month
+        </p>
       </div>
 
-      <div className="min-h-[52px] flex-1 overflow-hidden rounded-field border border-line bg-elevated">
-        <svg viewBox="0 0 320 120" preserveAspectRatio="none" className="h-full w-full text-ink" aria-hidden="true">
-          <g opacity="0.14" stroke="currentColor" strokeWidth="0.6">
-            <path d="M0 30h320M0 60h320M0 90h320" />
+      <div className="min-h-[44px] flex-1">
+        <svg
+          viewBox="0 0 320 110"
+          preserveAspectRatio="none"
+          className="h-full w-full text-ink"
+          aria-hidden="true"
+        >
+          <g opacity="0.12" stroke="currentColor" strokeWidth="0.7">
+            <path d="M0 28h320M0 56h320M0 84h320" />
           </g>
           <path
-            d="M0 92L30 84L60 88L90 70L120 74L150 58L180 62L210 44L240 50L270 30L300 36L320 22V120H0Z"
+            d="M0 88L30 82L60 86L90 68L120 73L150 57L180 62L210 44L240 49L270 30L300 35L320 22V110H0Z"
             fill="currentColor"
-            opacity="0.07"
+            opacity="0.06"
           />
           <path
-            d="M0 92L30 84L60 88L90 70L120 74L150 58L180 62L210 44L240 50L270 30L300 36L320 22"
+            d="M0 88L30 82L60 86L90 68L120 73L150 57L180 62L210 44L240 49L270 30L300 35L320 22"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.3"
+            strokeWidth="1.5"
             strokeLinejoin="round"
             opacity="0.8"
           />
         </svg>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-3 border-t border-line pt-3">
         {[
           ['ETH', '41.2%'],
           ['USDC', '33.8%'],
           ['Other', '25.0%'],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-[8px] border border-line bg-surface px-2 py-1.5">
-            <p className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted">{label}</p>
-            <p className="mt-0.5 text-[11px] font-medium text-ink">{value}</p>
+          <div key={label}>
+            <p className="text-[12px] text-muted">{label}</p>
+            <p className="text-[13px] tabular-nums text-ink">{value}</p>
           </div>
         ))}
       </div>
@@ -62,80 +81,71 @@ function DashboardPreview() {
 
 function GatePreview() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">Kestrel / members</p>
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[8.5px] text-muted">1,900</span>
-      </div>
-
-      <div className="flex items-center gap-3 rounded-field border border-line bg-elevated p-3">
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-field border border-line bg-surface">
-          <Lock className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[11px] font-medium text-ink">Token-gated access</p>
-          <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.08em] text-muted">
-            verified every 15 min
-          </p>
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-ink">
+          <Lock className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div>
+          <p className="text-[14px] text-ink">Holder access</p>
+          <p className="text-[12px] text-muted">Checked every 15 minutes</p>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center gap-1.5">
+      <div className="space-y-2">
         {[
-          ['AR', 'A. Rivera', 'Granted'],
-          ['MK', 'M. Khan', 'Granted'],
-          ['JT', 'J. Toft', 'Granted'],
-        ].map(([initials, name, status]) => (
-          <div key={name} className="flex items-center gap-2.5 rounded-[8px] border border-line bg-surface px-2.5 py-2">
-            <span className="grid h-5 w-5 place-items-center rounded-full border border-line font-mono text-[7px] text-muted">
+          ['AR', 'A. Rivera'],
+          ['MK', 'M. Khan'],
+        ].map(([initials, name]) => (
+          <div
+            key={name}
+            className="flex items-center gap-2 rounded-field border border-line bg-surface px-3 py-2"
+          >
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-elevated font-mono text-[12px] text-muted">
               {initials}
             </span>
-            <span className="min-w-0 flex-1 truncate text-[10px] text-ink">{name}</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
-              <Check className="h-2.5 w-2.5" aria-hidden="true" />
-              {status}
-            </span>
+            <span className="flex-1 text-[13px] text-ink">{name}</span>
+            <span className="font-mono text-[12px] text-muted">Granted</span>
           </div>
         ))}
       </div>
+
+      <p className="font-mono text-[12px] text-muted">1,900 members · 3 communities</p>
     </div>
   )
 }
 
 function AuditPreview() {
-  const findings = [
-    { severity: 'High', width: 'w-20', fixed: true },
-    { severity: 'Med', width: 'w-14', fixed: true },
-    { severity: 'Low', width: 'w-24', fixed: false },
-  ]
-
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">Review / 24 findings</p>
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[8.5px] text-muted">12 fixed</span>
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="text-[13px] text-ink">Contract review</p>
+        <p className="font-mono text-[12px] text-muted">24 findings</p>
       </div>
 
-      <div className="flex-1 space-y-1.5 overflow-hidden">
-        {findings.map((finding, index) => (
-          <div key={finding.severity} className="flex items-center gap-2.5 rounded-[8px] border border-line bg-surface px-2.5 py-2">
-            <span className="font-mono text-[8px] text-muted">{`0${index + 1}`}</span>
-            <span className="w-9 shrink-0 rounded-[4px] border border-line px-1 py-0.5 text-center font-mono text-[7px] uppercase tracking-[0.06em] text-ink">
-              {finding.severity}
-            </span>
-            <span className={`h-1 ${finding.width} rounded-full bg-line-strong`} />
-            <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.06em] text-muted">
-              {finding.fixed ? 'Fixed' : 'Open'}
-            </span>
+      <div className="grid grid-cols-3 gap-4">
+        {[
+          ['3', 'Critical'],
+          ['12', 'Open'],
+          ['12', 'Fixed'],
+        ].map(([value, label]) => (
+          <div key={label}>
+            <p className="font-display text-[2rem] leading-none tabular-nums text-ink">
+              {value}
+            </p>
+            <p className="mt-1 text-[12px] text-muted">{label}</p>
           </div>
         ))}
+      </div>
 
-        <div className="rounded-[8px] border border-line bg-elevated p-2.5">
-          <div className="space-y-1">
-            <span className="block h-1 w-4/5 rounded-full bg-line-strong" />
-            <span className="block h-1 w-3/5 rounded-full bg-line" />
-            <span className="block h-1 w-2/3 rounded-full bg-line" />
-          </div>
+      <div className="space-y-2 border-t border-line pt-3">
+        <div className="flex items-center justify-between gap-4 text-[12px]">
+          <span className="text-ink">Reentrancy guard</span>
+          <span className="font-mono text-muted">Fixed</span>
+        </div>
+        <div className="flex items-center justify-between gap-4 text-[12px]">
+          <span className="text-ink">Access control</span>
+          <span className="font-mono text-muted">Open</span>
         </div>
       </div>
     </div>
@@ -144,79 +154,55 @@ function AuditPreview() {
 
 function OpsPreview() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center gap-3 border-b border-line pb-2 font-mono text-[8.5px] uppercase tracking-[0.08em]">
-        <span className="border-b border-ink pb-1 text-ink">Routes</span>
-        <span className="text-muted">Drivers</span>
-        <span className="text-muted">Exceptions</span>
-        <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-ink">Live</span>
+    <div className="flex h-full flex-col justify-between gap-3">
+      <div className="flex items-baseline justify-between">
+        <p className="text-[13px] text-ink">Today</p>
+        <p className="font-mono text-[12px] text-muted">60 routes</p>
       </div>
 
-      <div className="flex-1 space-y-1.5">
+      <div className="flex-1 space-y-2">
         {[
-          ['N-104', 'Dock 4 → Everett', '09:20', 'On time'],
-          ['N-118', 'Tacoma → Dock 2', '10:05', 'Delayed'],
-          ['N-121', 'Dock 1 → Bellevue', '11:40', 'On time'],
-        ].map(([route, path, time, status]) => (
-          <div key={route} className="flex items-center gap-2.5 rounded-[8px] border border-line bg-surface px-2.5 py-2">
-            <span className="font-mono text-[9px] text-ink">{route}</span>
-            <span className="min-w-0 flex-1 truncate text-[9px] text-muted">{path}</span>
-            <span className="font-mono text-[8px] text-muted">{time}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+          ['N-104', 'Dock 4 to Everett', 'On time'],
+          ['N-118', 'Tacoma to Dock 2', 'Delayed'],
+          ['N-121', 'Dock 1 to Bellevue', 'On time'],
+        ].map(([route, path, status]) => (
+          <div
+            key={route}
+            className="flex items-baseline gap-3 rounded-field border border-line bg-surface px-3 py-2"
+          >
+            <span className="font-mono text-[12px] text-ink">{route}</span>
+            <span className="min-w-0 flex-1 truncate text-[12px] text-muted">{path}</span>
+            <span className="text-[12px] text-ink">{status}</span>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 border-t border-line pt-2">
-        {[
-          ['60', 'Routes'],
-          ['0', 'Errors'],
-          ['2h', 'Saved'],
-        ].map(([value, label]) => (
-          <div key={label}>
-            <p className="text-[12px] font-medium text-ink">{value}</p>
-            <p className="font-mono text-[8px] uppercase tracking-[0.08em] text-muted">{label}</p>
-          </div>
-        ))}
-      </div>
+      <p className="hidden font-mono text-[12px] text-muted lg:block">
+        2 exceptions · updated 8 min ago
+      </p>
     </div>
   )
 }
 
 function StorePreview() {
   return (
-    <div className="flex h-full gap-3">
-      <div className="flex w-1/2 flex-col rounded-field border border-line bg-elevated p-3">
-        <div className="relative flex-1 border border-line bg-surface">
-          <div className="absolute inset-[18%] border border-line-strong" />
-          <div className="absolute inset-[28%] border border-line bg-elevated" />
+    <div className="flex h-full items-stretch gap-5">
+      <div className="flex w-[44%] items-center justify-center rounded-field border border-line bg-surface p-4">
+        <div className="relative h-full max-h-[150px] w-full max-w-[105px] border border-line-strong bg-elevated">
+          <div className="absolute inset-[18%] border border-line" />
         </div>
-        <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.1em] text-muted">Edition 12 / 40</p>
       </div>
 
-      <div className="flex w-1/2 flex-col justify-between gap-2 py-0.5">
-        <div>
-          <p className="font-display text-[15px] leading-none text-ink">Fjord, No. 3</p>
-          <p className="mt-1 text-[9px] text-muted">Archival pigment print</p>
-        </div>
-        <div className="flex gap-1.5">
-          {['S', 'M', 'L'].map((size, index) => (
-            <span
-              key={size}
-              className={`grid h-6 w-6 place-items-center rounded-[5px] border font-mono text-[8px] ${
-                index === 1 ? 'border-ink text-ink' : 'border-line text-muted'
-              }`}
-            >
-              {size}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center justify-between border-t border-line pt-2">
-          <span className="text-[11px] font-medium text-ink">€480</span>
-          <span className="rounded-[5px] bg-ink px-2 py-1 font-mono text-[7.5px] uppercase tracking-[0.08em] text-bg">
-            Add
-          </span>
-        </div>
+      <div className="flex flex-1 flex-col justify-center">
+        <p className="font-mono text-[12px] text-muted">Edition 12 of 40</p>
+        <p className="mt-2 font-display text-[1.6rem] leading-tight text-ink">
+          Fjord, No. 3
+        </p>
+        <p className="text-[12px] text-muted">Archival pigment print</p>
+        <p className="mt-4 font-display text-[1.6rem] leading-none tabular-nums text-ink">
+          €480
+        </p>
+        <p className="mt-1 text-[12px] text-muted">Framed · 50 × 70 cm</p>
       </div>
     </div>
   )
@@ -224,35 +210,28 @@ function StorePreview() {
 
 function ReceptionPreview() {
   return (
-    <div className="grid h-full grid-cols-2 gap-2.5">
-      <div className="flex flex-col items-center justify-center gap-2 rounded-field border border-line bg-elevated p-3 text-center">
-        <div className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-surface">
-          <Phone className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
-        </div>
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-ink">
+          <Phone className="h-4 w-4" aria-hidden="true" />
+        </span>
         <div>
-          <p className="text-[10px] font-medium text-ink">Northwind Dental</p>
-          <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">live · 0:47</p>
+          <p className="text-[14px] text-ink">Northwind Dental</p>
+          <p className="font-mono text-[12px] tabular-nums text-muted">Live · 0:47</p>
         </div>
-        <div className="flex h-6 items-center gap-[2px]">
-          {waveHeights.slice(0, 16).map((height, index) => (
-            <span
-              key={index}
-              className="w-[2px] rounded-full bg-ink"
-              style={{ height: `${Math.max(15, height * 0.6)}%` }}
-            />
-          ))}
-        </div>
+        <span className="ml-auto text-[12px] text-ink">Booked</span>
       </div>
 
-      <div className="flex flex-col justify-center gap-1.5">
-        <div className="max-w-[95%] rounded-[8px] border border-line bg-surface px-2.5 py-2">
-          <p className="text-[9px] leading-snug text-ink">I can move you to Friday at nine.</p>
+      <Waveform />
+
+      <div className="flex items-end justify-between gap-4 border-t border-line pt-3">
+        <div>
+          <p className="text-[12px] text-muted">Appointment</p>
+          <p className="text-[13px] text-ink">Friday, 9:00 am</p>
         </div>
-        <div className="ml-auto max-w-[85%] rounded-[8px] bg-elevated px-2.5 py-2">
-          <p className="text-[9px] leading-snug text-ink">Perfect, thank you.</p>
-        </div>
-        <div className="max-w-[90%] rounded-[8px] border border-line bg-surface px-2.5 py-2">
-          <p className="text-[9px] leading-snug text-muted">Booked · confirmation sent</p>
+        <div className="text-right">
+          <p className="text-[12px] text-muted">Confirmation</p>
+          <p className="text-[13px] text-ink">Sent by text</p>
         </div>
       </div>
     </div>
@@ -261,41 +240,28 @@ function ReceptionPreview() {
 
 function DialerPreview() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">Outbound / queue 34</p>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
-          <span className="h-1 w-1 rounded-full bg-ink" />
-          calling
-        </span>
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="flex items-baseline justify-between">
+        <p className="text-[13px] text-ink">Outbound queue</p>
+        <p className="font-mono text-[12px] text-muted">34 calls</p>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center gap-1.5">
-        {[
-          ['Harbor Labs', 'Qualified · booked'],
-          ['Vela Studio', 'No answer · retry 2'],
-          ['Finch & Co', 'Booked · Tue 10:00'],
-        ].map(([name, status], index) => (
-          <div key={name} className="flex items-center gap-2.5 rounded-[8px] border border-line bg-surface px-2.5 py-2">
-            <span className="grid h-5 w-5 place-items-center rounded-full border border-line font-mono text-[7px] text-muted">
-              {`0${index + 1}`}
-            </span>
-            <span className="text-[10px] text-ink">{name}</span>
-            <span className="ml-auto font-mono text-[7.5px] uppercase tracking-[0.06em] text-muted">
-              {status}
-            </span>
-          </div>
-        ))}
+      <div className="flex items-end gap-4">
+        <p className="font-display text-[3rem] leading-none tabular-nums text-ink">22%</p>
+        <p className="max-w-[150px] pb-1 text-[12px] leading-relaxed text-muted">
+          of qualified leads booked a meeting
+        </p>
       </div>
 
-      <div className="flex h-7 items-center justify-center gap-[2px] border-t border-line pt-2">
-        {waveHeights.map((height, index) => (
-          <span
-            key={index}
-            className="w-[2px] rounded-full bg-line-strong"
-            style={{ height: `${Math.max(12, height * 0.5)}%` }}
-          />
-        ))}
+      <div className="space-y-2 border-t border-line pt-3">
+        <div className="flex items-baseline justify-between gap-4 text-[12px]">
+          <span className="text-ink">Harbor Labs</span>
+          <span className="font-mono text-muted">Booked Tuesday</span>
+        </div>
+        <div className="flex items-baseline justify-between gap-4 text-[12px]">
+          <span className="text-ink">Vela Studio</span>
+          <span className="font-mono text-muted">Retry at 2:00</span>
+        </div>
       </div>
     </div>
   )
@@ -303,44 +269,26 @@ function DialerPreview() {
 
 function SystemPreview() {
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">Foundations / 38 components</p>
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[8.5px] text-muted">v2.4</span>
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="flex items-end justify-between gap-4">
+        <p className="font-display text-[3rem] leading-none text-ink">Aa</p>
+        <p className="pb-1 font-mono text-[12px] text-muted">38 components</p>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-12 gap-3">
-        <div className="col-span-5 flex flex-col justify-between rounded-field border border-line bg-surface p-3">
-          <div>
-            <p className="font-mono text-[8px] uppercase tracking-[0.08em] text-muted">Neutrals</p>
-            <div className="mt-2 grid grid-cols-5 gap-1">
-              {['bg-elevated', 'bg-line', 'bg-line-strong', 'bg-muted', 'bg-ink'].map((tone) => (
-                <span key={tone} className={`aspect-square rounded-[3px] border border-line ${tone}`} />
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="font-display text-2xl leading-none text-ink">Aa</p>
-            <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">Serif / 32</p>
-          </div>
-        </div>
+      <div className="grid grid-cols-5 gap-2">
+        {['bg-elevated', 'bg-line', 'bg-line-strong', 'bg-muted', 'bg-ink'].map((tone) => (
+          <span key={tone} className={`h-9 rounded-[4px] border border-line ${tone}`} />
+        ))}
+      </div>
 
-        <div className="col-span-7 flex flex-col justify-between rounded-field border border-line bg-surface p-3">
-          <p className="font-mono text-[8px] uppercase tracking-[0.08em] text-muted">Components</p>
-          <div className="flex items-center gap-2">
-            <span className="rounded-[5px] bg-ink px-2.5 py-1 font-mono text-[8px] text-bg">Primary</span>
-            <span className="rounded-[5px] border border-line px-2.5 py-1 font-mono text-[8px] text-ink">Ghost</span>
-          </div>
-          <div className="rounded-[5px] border border-line px-2 py-1.5 font-mono text-[8px] text-muted">
-            Input field
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="relative h-3 w-6 rounded-full border border-line bg-elevated">
-              <span className="absolute right-0.5 top-0.5 h-1.5 w-1.5 rounded-full bg-ink" />
-            </span>
-            <span className="font-mono text-[8px] text-muted">Toggle</span>
-          </div>
-        </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+        <span className="rounded-[6px] bg-ink px-3 py-2 text-[12px] text-bg">
+          Primary
+        </span>
+        <span className="rounded-[6px] border border-line px-3 py-2 text-[12px] text-ink">
+          Secondary
+        </span>
+        <span className="text-[12px] text-muted">Neutral ramp</span>
       </div>
     </div>
   )
@@ -357,26 +305,13 @@ const previews = {
   system: SystemPreview,
 }
 
-/**
- * Renders a small window frame with a variant-specific mock inside.
- * Height is controlled by the parent.
- */
+/** A plain product screen. Height is controlled by the card or modal. */
 export function Preview({ variant }) {
   const Variant = previews[variant] || DashboardPreview
 
   return (
-    <div aria-hidden="true" className="flex h-full w-full flex-col bg-elevated p-3 md:p-4">
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-field border border-line bg-surface">
-        <div className="flex shrink-0 items-center gap-1.5 border-b border-line px-3 py-2">
-          <span className="h-1.5 w-1.5 rounded-full border border-line-strong" />
-          <span className="h-1.5 w-1.5 rounded-full border border-line-strong" />
-          <span className="h-1.5 w-1.5 rounded-full border border-line-strong" />
-          <span className="ml-2 h-4 flex-1 rounded-[3px] border border-line bg-elevated" />
-        </div>
-        <div className="min-h-0 flex-1 overflow-hidden p-3 md:p-4">
-          <Variant />
-        </div>
-      </div>
+    <div aria-hidden="true" className="h-full w-full bg-elevated p-5 md:p-7">
+      <Variant />
     </div>
   )
 }

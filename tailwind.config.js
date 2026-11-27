@@ -21,12 +21,6 @@ export default {
         field: 'var(--radius-field)',
         card: 'var(--radius-card)',
       },
-      maxWidth: {
-        shell: '1240px',
-      },
-      transitionTimingFunction: {
-        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
     },
   },
   plugins: [],

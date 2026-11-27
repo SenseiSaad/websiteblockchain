@@ -1,9 +1,7 @@
 import { ThemeProvider } from './components/ThemeProvider'
-import { CursorGlow } from './components/CursorGlow'
 import { Navbar } from './components/Navbar'
-import { ScrollProgress } from './components/ScrollProgress'
 import { Hero } from './sections/Hero'
-import { TechMarquee } from './sections/TechMarquee'
+import { ToolList } from './components/ToolList'
 import { Work } from './sections/Work'
 import { Services } from './sections/Services'
 import { VoiceShowcase } from './sections/VoiceShowcase'
@@ -24,13 +22,11 @@ export default function App() {
       </a>
 
       <span id="top" aria-hidden="true" className="absolute top-0" />
-      <ScrollProgress />
-      <CursorGlow />
       <Navbar />
 
       <main id="main" tabIndex={-1}>
         <Hero />
-        <TechMarquee />
+        <ToolList />
         <Work />
         <Services />
         <VoiceShowcase />

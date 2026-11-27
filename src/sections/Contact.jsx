@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, CircleAlert, Github, Linkedin, Mail } from 'lucide-react'
 import { contact } from '../data/services'
-import { profile, sections } from '../data/profile'
+import { profile } from '../data/profile'
 import { Button } from '../components/Button'
-import { Reveal } from '../components/Reveal'
 
 const initialForm = { name: '', email: '', projectType: '', message: '' }
 
@@ -44,6 +43,7 @@ export function Contact() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const successRef = useRef(null)
   const fieldRefs = {
     name: useRef(null),
     email: useRef(null),
@@ -63,6 +63,11 @@ export function Contact() {
       [field]: fieldError(field, form[field]),
     }))
   }
+
+  // Move focus to the confirmation so the change is announced and reachable.
+  useEffect(() => {
+    if (status === 'sent') successRef.current?.focus()
+  }, [status])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -104,7 +109,7 @@ export function Contact() {
   }
 
   const inputClass = (field, extra = '') =>
-    `mt-2 w-full rounded-field border bg-bg px-4 py-3 text-sm text-ink transition-colors duration-300 placeholder:text-muted ${
+    `mt-2 min-h-[48px] w-full rounded-field border bg-bg px-4 py-3 text-[15px] text-ink transition-colors duration-200 placeholder:text-muted ${
       errors[field] ? 'border-ink' : 'border-line hover:border-line-strong'
     } ${extra}`
 
@@ -112,62 +117,47 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="section-pad">
       <div className="shell">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow">
-                {sections.contact.index} — {sections.contact.eyebrow}
-              </p>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
-                <span className="status-dot relative h-1.5 w-1.5 rounded-full bg-ink text-ink" />
-                {profile.availabilityNote}
-              </span>
-            </div>
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-2 text-[13px] text-muted">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink" />
+              {profile.availabilityNote}
+            </p>
 
             <h2
               id="contact-title"
-              className="mt-6 font-display text-[clamp(2.9rem,6.4vw,5.4rem)] leading-[0.94] tracking-[-0.035em] text-ink"
+              className="mt-5 font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] tracking-[-0.03em] text-ink"
             >
-              {contact.headline.map((part, index) => {
-                const isObject = typeof part === 'object'
-                return (
-                  <span
-                    key={index}
-                    className={`block ${isObject && part.italic ? 'italic' : ''}`}
-                  >
-                    {isObject ? part.text : part}
-                  </span>
-                )
-              })}
+              {contact.title}
             </h2>
 
-            <p className="measure-tight mt-6 text-sm leading-relaxed text-muted">
+            <p className="measure-tight mt-5 text-[15px] leading-relaxed text-muted">
               {contact.intro}
             </p>
 
             <a
               href={`mailto:${profile.email}`}
-              className="group mt-8 inline-flex min-h-[44px] items-center gap-2 border-b border-line pb-1.5 text-lg text-ink transition-colors hover:border-ink"
+              className="group mt-7 inline-flex min-h-[44px] items-center gap-2 text-[16px] text-ink underline decoration-line-strong decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-ink"
             >
               {profile.email}
               <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
 
-            <div className="mt-10 border-t border-line pt-6">
-              <p className="eyebrow">Elsewhere</p>
-              <ul className="mt-4 flex flex-col gap-1">
+            <div className="mt-8 border-t border-line pt-5">
+              <p className="text-[13px] text-muted">Elsewhere</p>
+              <ul className="mt-2 flex flex-col">
                 {socials.map(({ href, label, icon: Icon }) => (
                   <li key={label}>
                     <a
                       href={href}
-                      className="group inline-flex min-h-[44px] items-center gap-3 text-[13px] text-muted transition-colors hover:text-ink"
+                      className="group inline-flex min-h-[44px] items-center gap-2 text-[14px] text-muted transition-colors duration-200 hover:text-ink"
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       {label}
                       <ArrowUpRight
-                        className="h-3 w-3 opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        className="h-4 w-4 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
                         aria-hidden="true"
                       />
                     </a>
@@ -175,38 +165,43 @@ export function Contact() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <div className="rounded-card border border-line bg-surface p-5 sm:p-7 md:p-8">
+          <div className="lg:col-span-6 lg:col-start-7">
+            <div className="rounded-card border border-line bg-surface p-5 sm:p-7">
               {status === 'sent' ? (
-                <div className="flex min-h-[430px] flex-col items-start justify-center">
+                <div
+                  ref={successRef}
+                  tabIndex={-1}
+                  role="status"
+                  className="flex min-h-[432px] flex-col items-start justify-center"
+                >
                   <span className="grid h-12 w-12 place-items-center rounded-full border border-line bg-bg">
-                    <Check className="h-5 w-5" aria-hidden="true" />
+                    <Check className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 font-display text-[2.4rem] leading-none tracking-[-0.02em] text-ink">
-                    Message sent.
+                  <h3 className="mt-6 font-display text-[2.2rem] leading-none tracking-[-0.02em] text-ink">
+                    Message sent
                   </h3>
-                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+                  <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-muted">
                     Thanks{form.name ? `, ${form.name.trim().split(' ')[0]}` : ''}. I reply
-                    within one business day — usually sooner. If it is urgent, email me
+                    within one business day, usually sooner. If it is urgent, email me
                     directly.
                   </p>
                   <button
                     type="button"
                     onClick={reset}
-                    className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-field border border-line px-4 text-[13px] font-medium text-ink transition-colors hover:border-line-strong hover:bg-elevated"
+                    className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-field border border-line px-4 text-[13px] font-medium text-ink transition-colors duration-200 hover:border-line-strong hover:bg-elevated"
                   >
                     Send another message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate>
+                <form onSubmit={handleSubmit} noValidate aria-busy={status === 'sending'}>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                        className="text-[13px] font-medium text-ink"
                       >
                         Name
                       </label>
@@ -228,9 +223,9 @@ export function Contact() {
                       {errors.name && (
                         <p
                           id="contact-name-error"
-                          className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-ink"
+                          className="mt-2 flex items-start gap-2 text-[12px] leading-snug text-ink"
                         >
-                          <CircleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                           {errors.name}
                         </p>
                       )}
@@ -239,7 +234,7 @@ export function Contact() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                        className="text-[13px] font-medium text-ink"
                       >
                         Email
                       </label>
@@ -261,9 +256,9 @@ export function Contact() {
                       {errors.email && (
                         <p
                           id="contact-email-error"
-                          className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-ink"
+                          className="mt-2 flex items-start gap-2 text-[12px] leading-snug text-ink"
                         >
-                          <CircleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                           {errors.email}
                         </p>
                       )}
@@ -273,7 +268,7 @@ export function Contact() {
                   <div className="mt-5">
                     <label
                       htmlFor="contact-type"
-                      className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                      className="text-[13px] font-medium text-ink"
                     >
                       Project type
                     </label>
@@ -288,9 +283,9 @@ export function Contact() {
                         onBlur={validateField('projectType')}
                         aria-invalid={Boolean(errors.projectType)}
                         aria-describedby={errors.projectType ? 'contact-type-error' : undefined}
-                        className={`appearance-none pr-10 ${
-                          inputClass('projectType')
-                        } ${form.projectType ? 'text-ink' : 'text-muted'}`}
+                        className={`appearance-none pr-10 ${inputClass('projectType')} ${
+                          form.projectType ? 'text-ink' : 'text-muted'
+                        }`}
                       >
                         <option value="" disabled>
                           Select a project type
@@ -309,9 +304,9 @@ export function Contact() {
                     {errors.projectType && (
                       <p
                         id="contact-type-error"
-                        className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-ink"
+                        className="mt-2 flex items-start gap-2 text-[12px] leading-snug text-ink"
                       >
-                        <CircleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                        <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                         {errors.projectType}
                       </p>
                     )}
@@ -321,11 +316,11 @@ export function Contact() {
                     <div className="flex items-baseline justify-between gap-4">
                       <label
                         htmlFor="contact-message"
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                        className="text-[13px] font-medium text-ink"
                       >
                         Message
                       </label>
-                      <span className="font-mono text-[9px] tabular-nums text-muted">
+                      <span className="font-mono text-[12px] tabular-nums text-muted">
                         {form.message.length}/1200
                       </span>
                     </div>
@@ -347,9 +342,9 @@ export function Contact() {
                     {errors.message && (
                       <p
                         id="contact-message-error"
-                        className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-ink"
+                        className="mt-2 flex items-start gap-2 text-[12px] leading-snug text-ink"
                       >
-                        <CircleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                        <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                         {errors.message}
                       </p>
                     )}
@@ -358,7 +353,7 @@ export function Contact() {
                   {status === 'error' && (
                     <div
                       role="alert"
-                      className="mt-5 flex items-start gap-2.5 rounded-field border border-line-strong bg-elevated px-4 py-3 text-[12px] leading-relaxed text-ink"
+                      className="mt-5 flex items-start gap-3 rounded-field border border-line-strong bg-elevated px-4 py-3 text-[12px] leading-relaxed text-ink"
                     >
                       <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <p>
@@ -375,24 +370,21 @@ export function Contact() {
                     <Button
                       type="submit"
                       withArrow={false}
-                      magnetic={false}
                       disabled={status === 'sending'}
                       className="w-full sm:w-auto"
                     >
                       {status === 'sending' ? 'Sending…' : 'Send message'}
                     </Button>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.09em] text-muted">
-                      Replies within one day
-                    </p>
+                    <p className="text-[12px] text-muted">Usually replies within one day</p>
                   </div>
 
-                  <p className="mt-4 text-[11px] leading-relaxed text-muted">
+                  <p className="mt-4 text-[12px] leading-relaxed text-muted">
                     Your details are only used to reply. No lists, no forwarding.
                   </p>
                 </form>
               )}
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

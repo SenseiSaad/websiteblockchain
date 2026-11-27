@@ -7,7 +7,7 @@ export function Mark({ className = 'h-4 w-4' }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.5"
       strokeLinecap="round"
       aria-hidden="true"
       className={className}
@@ -22,11 +22,11 @@ export function Logo({ onClick }) {
     <a
       href="#top"
       onClick={onClick}
-      className="group flex min-h-[44px] items-center gap-2.5 rounded-field text-ink"
+      className="group flex min-h-[44px] items-center gap-2 text-ink"
       aria-label={`${profile.name} — home`}
     >
-      <Mark className="h-4 w-4 transition-transform duration-500 ease-out group-hover:rotate-45" />
-      <span className="text-[12px] font-medium uppercase tracking-[0.16em]">
+      <Mark className="h-4 w-4" />
+      <span className="text-[14px] font-medium tracking-[-0.01em]">
         {profile.name}
       </span>
     </a>

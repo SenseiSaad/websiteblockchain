@@ -12,18 +12,10 @@ export const profile = {
   availability: 'Available for new projects',
   availabilityNote: 'Two slots open — Q1 2027',
 
-  // The headline renders one line at a time, word by word.
-  headline: [
-    [{ text: 'Software' }, { text: 'that' }],
-    [{ text: 'ships,' }, { text: 'settles,', italic: true }],
-    [{ text: 'and' }, { text: 'speaks.' }],
-  ],
+  headline: ['Software that', 'ships, settles,', 'and speaks'],
 
   intro:
-    'I design and build web products, on-chain systems and AI voice agents — from the first sketch to the production release. One engineer, the whole path.',
-
-  kicker: 'Web · Blockchain · Voice',
-  practiceLine: 'Independent engineer — strategy, design and delivery.',
+    'Independent engineer building web products, on-chain systems, and AI voice agents — from first sketch to production.',
 
   socials: {
     github: '[GITHUB URL]',
@@ -34,13 +26,13 @@ export const profile = {
   photo: null,
 
   bio: [
-    'I’m an independent engineer working at the seam between product and infrastructure. For the last eight years that has meant React interfaces, Node and Django services, Solidity contracts, and — more recently — the audio stack behind voice agents that people actually tolerate talking to.',
-    'I work best with small teams who have a clear problem and a short wishlist. Every engagement starts with a paid discovery so we both know exactly what we’re building before anyone writes code.',
+    'I’m an independent engineer working between product and infrastructure. For the past eight years that has meant React interfaces, Node and Django services, Solidity contracts, and more recently the audio stack behind AI voice agents.',
+    'I work best with small teams that have a clear problem and a short wishlist. Every engagement starts with a paid discovery, so we both know exactly what we’re building before anyone writes code.',
   ],
 
   facts: [
     { label: 'Based in', value: '[CITY, COUNTRY]' },
-    { label: 'Focus', value: 'Web, chain, voice' },
+    { label: 'Focus', value: 'Web, blockchain, voice' },
     { label: 'Working style', value: 'Remote, small teams' },
     { label: 'Currently', value: 'Voice agents for service businesses' },
   ],
@@ -57,7 +49,7 @@ export const navLinks = [
 export const stats = [
   { value: 42, suffix: '+', label: 'Products shipped' },
   { value: 8, suffix: '', label: 'Years building' },
-  { value: 26, suffix: '', label: 'Clients & partners' },
+  { value: 26, suffix: '', label: 'Clients and partners' },
   { value: 14, suffix: '', label: 'Contracts reviewed' },
 ]
 
@@ -112,40 +104,26 @@ export const voiceDemo = {
 /** Section headings and supporting copy — edit here, not in the components. */
 export const sections = {
   work: {
-    index: '01',
-    eyebrow: 'Selected work',
-    title: 'Work, in production.',
+    title: 'Selected work',
     description:
-      'Eight projects across web, on-chain systems and voice. Each case study covers the problem, the decisions, and what changed after launch.',
+      'Eight projects across web, blockchain, and voice. Each one shows the problem, the build, and the result.',
   },
   services: {
-    index: '02',
-    eyebrow: 'Capabilities',
-    title: 'Three disciplines, one delivery.',
+    title: 'What I do',
     description:
-      'Most projects need two of these, and the third is usually the reason they started. I cover the whole path from interface to infrastructure to the call itself.',
+      'I handle the interface, the service behind it, and the infrastructure it depends on.',
   },
   voice: {
-    index: '03',
-    eyebrow: 'Voice agents — sample call',
-    title: 'A call, handled.',
+    title: 'A sample call',
     description:
-      'A scripted front-end demo of an inbound receptionist: it listens, answers, checks a calendar, and confirms the change. No audio leaves the browser.',
+      'A scripted demo of an inbound receptionist. It listens, checks a calendar, and confirms a new time. No audio leaves the browser.',
     cta: 'Discuss a voice agent',
   },
   process: {
-    index: '04',
-    eyebrow: 'Process',
-    title: 'A short, predictable path.',
+    title: 'How a project runs',
     description:
-      'Four stages, weekly demos, no black boxes. You always know what is being built, what it costs, and what happens next.',
+      'Four stages, weekly demos, and a fixed scope. You always know what is being built and what it costs.',
   },
   stats: { label: 'By the numbers' },
-  about: {
-    index: '05',
-    eyebrow: 'About',
-    title: 'Less theatre, more finished work.',
-  },
-  contact: { index: '06', eyebrow: 'Contact' },
-  footer: { note: 'Designed & built by hand — no template' },
+  about: { title: 'About me' },
 }
