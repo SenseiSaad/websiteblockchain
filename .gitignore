@@ -1,0 +1,21 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+npm-debug.log*
+*.log
+.vercel
+.netlify
+
+# Raw intake recordings. The playable copies live in public/audio.
+/Voice/
+*.mp3.mpeg
+
+# Local agent/tool configuration.
+.ccode/

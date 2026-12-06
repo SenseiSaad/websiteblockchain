@@ -1,0 +1,16 @@
+# Vercel installs dependencies and builds the site itself.
+node_modules
+dist
+
+# Raw intake recordings. public/audio/ is the playable copy that must deploy.
+Voice/
+*.mp3.mpeg
+
+# Local tooling, secrets and editor files.
+.ccode
+.github
+.vscode
+.env
+.env.*
+*.log
+.DS_Store
